@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diversidade e Solidariedade andam juntas</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root{
+      --roxo:#005CA9;
+      --rosa:#F58220;
+      --azul:#00A6D6;
+      --amarelo:#f59e0b;
+      --verde:#10b981;
+      --texto:#1f2937;
+      --muted:#667085;
+      --bg1:#fff7ed;
+      --bg2:#f5f3ff;
+      --bg3:#ecfeff;
+    }
+
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--texto);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(245,158,11,.24), transparent 20%),
+        radial-gradient(circle at 88% 12%, rgba(236,72,153,.22), transparent 22%),
+        radial-gradient(circle at 20% 82%, rgba(16,185,129,.18), transparent 20%),
+        radial-gradient(circle at 86% 82%, rgba(6,182,212,.18), transparent 20%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width:1180px;
+      margin:0 auto;
+      padding:20px 16px 30px;
+    }
+
+    .screen{ display:none; animation: fadeUp .5s ease; }
+    .screen.active{ display:block; }
+
+    .intro{
+      min-height: calc(100vh - 50px);
+      display:grid;
+      place-items:center;
+    }
+
+    .intro-card{
+      width:100%;
+      max-width:1120px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      background: rgba(255,255,255,.76);
+      backdrop-filter: blur(12px);
+      border-radius: 34px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow: 0 20px 50px rgba(31,41,55,.12);
+    }
+
+    .intro-art{
+      position:relative;
+      padding:32px;
+      color:#fff;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 18%),
+        radial-gradient(circle at 80% 28%, rgba(255,255,255,.14), transparent 18%),
+        linear-gradient(135deg, #005CA9, #00A6D6 52%, #F58220);
+      min-height:640px;
+      overflow:hidden;
+    }
+
+    .logo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+    .logo-placeholder{min-width:112px;height:40px;padding:0 12px;border-radius:14px;border:1px dashed rgba(255,255,255,.65);display:grid;place-items:center;font-size:.78rem;font-weight:bold;color:#fff;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);}
+
+    .badge{
+      display:inline-block;
+      padding:9px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.34);
+      font-weight:bold;
+      font-size:.9rem;
+    }
+
+    .mini-world{
+      position:absolute;
+      inset:90px 20px 20px 20px;
+      border-radius:28px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05)),
+        linear-gradient(180deg, #c4b5fd 0%, #93c5fd 42%, #d9f99d 42%, #86efac 100%);
+    }
+
+    .cloud, .cloud:before, .cloud:after{
+      position:absolute;
+      background: rgba(255,255,255,.76);
+      border-radius:50px;
+    }
+    .cloud{
+      width:90px; height:28px; top:50px; left:60px;
+      animation: drift 16s linear infinite;
+    }
+    .cloud:before{ content:""; width:34px; height:34px; left:10px; top:-12px; }
+    .cloud:after{ content:""; width:38px; height:38px; left:42px; top:-16px; }
+
+    .cloud2{ top:110px; left:240px; transform: scale(1.2); animation-duration:20s; }
+    .cloud3{ top:84px; left:420px; transform: scale(.9); animation-duration:18s; }
+
+    .tree{
+      position:absolute; bottom:160px;
+      width:22px; height:90px; background:#8b5a2b; border-radius:10px;
+    }
+    .tree:before{
+      content:""; position:absolute; width:74px; height:74px; left:-26px; top:-38px;
+      background:linear-gradient(135deg,#34d399,#16a34a); border-radius:50%;
+    }
+    .tree.t1{ left:72px; } .tree.t2{ right:90px; bottom:170px; }
+
+    .path{
+      position:absolute;
+      left:50%; transform:translateX(-50%);
+      bottom:0; width:240px; height:72%;
+      background: linear-gradient(180deg, #fde68a, #f59e0b);
+      clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+      opacity:.75;
+    }
+
+    .intro-avatar{
+      position:absolute;
+      left:50%; bottom:58px; transform:translateX(-50%);
+      width:74px; height:120px;
+      display:flex; flex-direction:column; align-items:center;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    .ava-head{
+      width:42px; height:42px; border-radius:50%;
+      background:#f2c7a5; position:relative; z-index:2;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.05);
+    }
+    .ava-head:before{
+      content:""; position:absolute; width:38px; height:18px; left:2px; top:-5px;
+      background:#3f2a20; border-radius:18px 18px 8px 8px;
+    }
+    .ava-body{
+      margin-top:-4px;
+      width:56px; height:60px; border-radius:18px;
+      background: linear-gradient(135deg, #ec4899, #7c3aed);
+      position:relative;
+      box-shadow: 0 10px 20px rgba(0,0,0,.16);
+    }
+    .ava-body:before, .ava-body:after{
+      content:""; position:absolute; width:12px; height:42px; top:10px;
+      background: inherit; border-radius:10px;
+    }
+    .ava-body:before{ left:-6px; transform: rotate(24deg); }
+    .ava-body:after{ right:-6px; transform: rotate(-24deg); }
+    .ava-legs{
+      display:flex; gap:10px; margin-top:-4px;
+    }
+    .ava-legs span{
+      width:12px; height:28px; border-radius:10px;
+      background:#334155;
+    }
+
+    .intro-text{
+      padding:42px 36px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .intro-text h1{
+      margin:0 0 14px;
+      font-size:2.5rem;
+      line-height:1.04;
+      color:#35126b;
+    }
+    .intro-text p{
+      margin:0 0 14px;
+      font-size:1.06rem;
+      line-height:1.75;
+      color:#334155;
+    }
+    .quote{
+      margin:8px 0 18px;
+      padding:18px 20px;
+      border-radius:22px;
+      background: linear-gradient(135deg, #ede9fe, #fce7f3, #e0f2fe);
+      color:#4c1d95;
+      line-height:1.7;
+      font-size:1.02rem;
+    }
+
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-weight:bold;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      font-size:1rem;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn-primary{
+      color:#fff;
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      box-shadow: 0 12px 20px rgba(236,72,153,.24);
+    }
+    .btn-secondary{
+      color:#1f2937;
+      background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+      box-shadow: 0 8px 16px rgba(59,130,246,.12);
+    }
+
+    .hero{
+      border-radius:30px;
+      padding:28px;
+      color:#fff;
+      background: linear-gradient(130deg, #005CA9, #00A6D6 56%, #F58220);
+      box-shadow: 0 20px 42px rgba(124,58,237,.2);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:""; position:absolute; right:-30px; top:-36px;
+      width:150px; height:150px; border-radius:50%;
+      background: rgba(255,255,255,.12);
+    }
+    .hero h1{ margin:0 0 8px; font-size:2rem; }
+    .hero p{ margin:0; max-width:820px; line-height:1.6; }
+
+    .game-grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .panel, .stage, .result{
+      background: rgba(255,255,255,.84);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow: 0 14px 34px rgba(31,41,55,.1);
+      border-radius:28px;
+    }
+
+    .panel{ padding:18px; position:sticky; top:16px; }
+    .section-title{
+      font-size:.82rem; font-weight:bold; letter-spacing:.08em; text-transform:uppercase;
+      color:#7c3aed; margin-bottom:10px;
+    }
+
+    .score-circle{
+      width:150px; height:150px; margin:6px auto 16px;
+      border-radius:50%;
+      background: conic-gradient(var(--rosa) var(--scoreDeg), rgba(255,255,255,.6) 0deg);
+      display:grid; place-items:center; position:relative;
+    }
+    .score-circle:before{
+      content:""; position:absolute; width:110px; height:110px;
+      border-radius:50%; background:#fff;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,.05);
+    }
+    .score-circle .inside{
+      position:relative; z-index:1; text-align:center;
+    }
+    .score-circle strong{
+      display:block; font-size:1.9rem;
+      background: linear-gradient(135deg, var(--roxo), var(--rosa));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .score-circle span{ color:var(--muted); font-size:.9rem; }
+
+    .info-card{
+      padding:14px; border-radius:18px;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+      border:1px solid #e5e7eb; margin-bottom:12px;
+    }
+    .info-card span{ display:block; color:var(--muted); font-size:.9rem; margin-bottom:5px; }
+    .info-card strong{ color:#4c1d95; font-size:1.1rem; }
+
+    .stage{ padding:18px; min-height:720px; position:relative; overflow:hidden; }
+    .stage-top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .chips{ display:flex; gap:10px; flex-wrap:wrap; }
+    .chip{
+      padding:8px 12px; border-radius:999px; font-size:.9rem; font-weight:bold;
+      background: linear-gradient(135deg, #eef2ff, #fdf2f8); color:#6d28d9;
+    }
+
+    .scenario-card{
+      position:relative;
+      padding:20px;
+      border-radius:24px;
+      background: linear-gradient(145deg, #fff, #f8fafc);
+      border:1px solid #eef2f7;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      margin-bottom:14px;
+    }
+    .scenario-card h2{
+      margin:0 0 10px; font-size:1.45rem; color:#35126b;
+    }
+    .scenario-card p{
+      margin:0; line-height:1.75; font-size:1rem;
+    }
+
+    .characters{
+      display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;
+    }
+    .character{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:18px;
+      background: rgba(255,255,255,.84);
+      border:1px solid #e5e7eb;
+    }
+    .character .icon{
+      width:42px; height:42px; border-radius:50%;
+      display:grid; place-items:center; color:#fff; font-size:1.1rem;
+    }
+    .av1{ background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .av2{ background: linear-gradient(135deg, #ec4899, #f9a8d4); }
+    .av3{ background: linear-gradient(135deg, #10b981, #6ee7b7); }
+    .av4{ background: linear-gradient(135deg, #06b6d4, #93c5fd); }
+    .av5{ background: linear-gradient(135deg, #f59e0b, #fde68a); color:#5b3400; }
+
+    .world{
+      position:relative;
+      height:380px;
+      border-radius:28px;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, #c4b5fd 0%, #bae6fd 43%, #d9f99d 43%, #86efac 100%);
+      border:1px solid rgba(255,255,255,.6);
+      box-shadow: inset 0 4px 12px rgba(255,255,255,.28);
+    }
+
+    .world .cloud{
+      opacity:.9;
+    }
+
+    .ground-path{
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:0; width:340px; height:100%;
+      background: linear-gradient(180deg, #fde68a, #f59e0b);
+      clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+      opacity:.75;
+    }
+
+    .lake{
+      position:absolute; left:40px; bottom:34px;
+      width:120px; height:54px; border-radius:50%;
+      background: linear-gradient(135deg, #67e8f9, #38bdf8);
+      opacity:.7;
+    }
+
+    .bush{
+      position:absolute; width:82px; height:44px; border-radius:44px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      bottom:30px;
+    }
+    .b1{ right:46px; } .b2{ left:190px; bottom:24px; }
+
+    .tree-sm{
+      position:absolute; width:18px; height:64px; background:#8b5a2b; border-radius:8px;
+      bottom:118px;
+    }
+    .tree-sm:before{
+      content:""; position:absolute; width:64px; height:64px; left:-23px; top:-30px; border-radius:50%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+    .ts1{ left:90px; } .ts2{ right:110px; }
+
+    .choice{
+      position:absolute;
+      width:200px; min-height:120px;
+      border-radius:26px;
+      padding:14px 16px;
+      border:2px solid rgba(255,255,255,.7);
+      box-shadow: 0 14px 26px rgba(31,41,55,.12);
+      cursor:pointer;
+      transition: transform .16s ease, box-shadow .16s ease;
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .choice:hover{
+      box-shadow: 0 18px 30px rgba(31,41,55,.16);
+    }
+    .choice-a:hover,
+    .choice-c:hover{
+      transform: translateY(-2px);
+    }
+    .choice-b:hover{
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .choice-a{
+      left:28px; top:42px;
+      background: linear-gradient(145deg, #fff, #fef3c7);
+    }
+    .choice-b{
+      left:50%; top:28px; transform:translateX(-50%);
+      background: linear-gradient(145deg, #fff, #dbeafe);
+    }
+    .choice-c{
+      right:28px; top:42px;
+      background: linear-gradient(145deg, #fff, #fce7f3);
+    }
+    .choice.selected{
+      border-color:#8b5cf6;
+      box-shadow: 0 14px 24px rgba(124,58,237,.14);
+    }
+
+    .mobile-options{
+      display:none;
+      margin-top:14px;
+      gap:12px;
+    }
+
+    .mobile-choice{
+      width:100%;
+      border:none;
+      text-align:left;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      padding:16px;
+      border-radius:22px;
+      cursor:pointer;
+      box-shadow: 0 12px 22px rgba(31,41,55,.1);
+      border:2px solid rgba(255,255,255,.75);
+    }
+
+    .mobile-a{ background: linear-gradient(145deg, #ffffff, #fef3c7); }
+    .mobile-b{ background: linear-gradient(145deg, #ffffff, #dbeafe); }
+    .mobile-c{ background: linear-gradient(145deg, #ffffff, #fce7f3); }
+
+    .mobile-bubble{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:bold;
+      color:#fff;
+      flex:0 0 auto;
+      box-shadow: 0 10px 16px rgba(0,0,0,.12);
+    }
+
+    .mobile-a .mobile-bubble{ background: linear-gradient(135deg, #f59e0b, #fcd34d); color:#5b3400; }
+    .mobile-b .mobile-bubble{ background: linear-gradient(135deg, #06b6d4, #60a5fa); }
+    .mobile-c .mobile-bubble{ background: linear-gradient(135deg, #ec4899, #a78bfa); }
+
+    .mobile-choice strong{
+      color:#261046;
+      font-size:1rem;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .mobile-choice p{
+      margin:0;
+      color:#334155;
+      line-height:1.55;
+      font-size:.98rem;
+    }
+
+    .mobile-choice.selected{
+      border-color:#8b5cf6;
+      box-shadow: 0 14px 24px rgba(124,58,237,.14);
+    }
+
+
+    .choice .bubble{
+      width:54px; height:54px; border-radius:50%;
+      display:grid; place-items:center;
+      font-weight:bold; color:#fff; font-size:1rem;
+      box-shadow: 0 10px 16px rgba(0,0,0,.12);
+    }
+    .choice-a .bubble{ background: linear-gradient(135deg, #f59e0b, #fcd34d); color:#5b3400; }
+    .choice-b .bubble{ background: linear-gradient(135deg, #06b6d4, #60a5fa); }
+    .choice-c .bubble{ background: linear-gradient(135deg, #ec4899, #a78bfa); }
+
+    .choice strong{
+      color:#261046; font-size:1rem;
+    }
+    .choice p{
+      margin:0; line-height:1.5; color:#334155; font-size:.97rem;
+    }
+
+    .avatar{
+      position:absolute;
+      left:50%; bottom:26px; transform:translateX(-50%);
+      width:72px; height:118px;
+      display:flex; flex-direction:column; align-items:center;
+      transition: left .9s ease, top .9s ease, bottom .9s ease, transform .9s ease;
+      z-index:3;
+    }
+    .avatar.walking{ animation: walkBob .35s infinite alternate; }
+    .avatar .head{
+      width:40px; height:40px; border-radius:50%;
+      background:#f2c7a5; position:relative; z-index:2;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.05);
+    }
+    .avatar .head:before{
+      content:""; position:absolute; width:36px; height:16px; left:2px; top:-5px;
+      background:#3f2a20; border-radius:18px 18px 8px 8px;
+    }
+    .avatar .body{
+      margin-top:-4px; width:56px; height:58px; border-radius:18px;
+      background: linear-gradient(135deg, #06b6d4, #7c3aed);
+      position:relative;
+      box-shadow: 0 12px 18px rgba(0,0,0,.18);
+    }
+    .avatar .body:before, .avatar .body:after{
+      content:""; position:absolute; width:12px; height:40px; top:10px; background: inherit; border-radius:10px;
+    }
+    .avatar .body:before{ left:-6px; transform: rotate(24deg); }
+    .avatar .body:after{ right:-6px; transform: rotate(-24deg); }
+    .avatar .legs{
+      display:flex; gap:10px; margin-top:-4px;
+    }
+    .avatar .legs span{
+      width:12px; height:26px; border-radius:10px; background:#334155;
+    }
+
+    .controls{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:14px;
+      align-items:center;
+    }
+    .hint{
+      padding:14px 16px;
+      border-radius:18px;
+      background: linear-gradient(135deg, #fff, #f8fafc);
+      border:1px solid #e5e7eb;
+      color:#475467;
+      line-height:1.6;
+      font-size:.95rem;
+    }
+    .direction-pad{
+      display:grid; gap:10px; justify-items:center;
+    }
+    .pad-row{
+      display:flex; gap:10px;
+    }
+    .pad-btn{
+      width:56px; height:56px; border:none; border-radius:18px;
+      background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+      box-shadow: 0 8px 16px rgba(59,130,246,.12);
+      font-size:1.25rem; cursor:pointer; font-weight:bold;
+    }
+
+    .feedback{
+      display:none;
+      margin-top:16px;
+      border-radius:22px;
+      padding:18px;
+      line-height:1.7;
+      position:relative;
+      animation: fadeUp .3s ease;
+    }
+    .feedback.show{ display:block; }
+    .feedback.good{
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border:1px solid #6ee7b7;
+    }
+    .feedback.medium{
+      background: linear-gradient(135deg, #fffbeb, #fde68a);
+      border:1px solid #fcd34d;
+    }
+    .feedback.bad{
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border:1px solid #fca5a5;
+    }
+    .feedback h3{ margin:0 0 8px; color:#261046; }
+    .feedback p{ margin:0; }
+
+    .actions{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .result{ display:none; padding:24px; margin-top:18px; }
+    .result.show{ display:block; }
+    .result-banner{
+      position:relative; overflow:hidden;
+      border-radius:28px;
+      padding:26px;
+      color:#fff;
+      background: linear-gradient(135deg, #005CA9, #00A6D6, #F58220);
+      box-shadow: 0 18px 40px rgba(124,58,237,.18);
+    }
+    .result-banner h2{ margin:0 0 10px; font-size:1.9rem; }
+    .result-banner p{ margin:0; line-height:1.7; max-width:760px; }
+
+    .result-grid{
+      margin-top:16px;
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;
+    }
+    .result-card{
+      padding:18px; border-radius:22px; background: linear-gradient(135deg, #fff, #f8fafc);
+      border:1px solid #e5e7eb;
+    }
+    .result-card span{ display:block; color:var(--muted); font-size:.9rem; margin-bottom:5px; }
+    .result-card strong{ color:#4c1d95; font-size:1.18rem; }
+
+    .submit-box,.ranking-box{margin-top:16px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#fff,#f8fafc);border:1px solid #e5e7eb;}
+    .submit-box h3,.ranking-box h3{margin:0 0 10px;color:#003b70;}
+    .form-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    .form-row input{flex:1;min-width:220px;padding:13px 14px;border-radius:16px;border:1px solid #cbd5e1;font-size:1rem;}
+    .save-status{margin-top:10px;color:#475467;font-size:.94rem;}
+    .ranking-list{display:grid;gap:10px;margin-top:12px;}
+    .rank-item{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e5e7eb;line-height:1.5;}
+
+    .review{
+      margin-top:16px;
+      display:grid; gap:12px;
+    }
+    .review-item{
+      padding:16px; border-radius:20px; background: linear-gradient(135deg, #fff, #f8fafc);
+      border:1px solid #e5e7eb; line-height:1.65;
+    }
+    .review-item strong{ color:#4c1d95; }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(16px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes bob{
+      0%,100%{ transform:translateX(-50%) translateY(0); }
+      50%{ transform:translateX(-50%) translateY(-6px); }
+    }
+    @keyframes walkBob{
+      from{ transform: translateX(-50%) translateY(0); }
+      to{ transform: translateX(-50%) translateY(-4px); }
+    }
+    @keyframes drift{
+      from{ transform: translateX(0); }
+      to{ transform: translateX(40px); }
+    }
+
+    @media (max-width: 980px){
+      .intro-card{ grid-template-columns: 1fr; }
+      .game-grid{ grid-template-columns: 1fr; }
+      .panel{ position:relative; top:0; }
+      .controls{ grid-template-columns: 1fr; }
+      .result-grid{ grid-template-columns: 1fr; }
+      .world{ height:460px; }
+      .choice{ width:180px; }
+    }
+
+    @media (max-width: 720px){
+      .intro-text h1, .hero h1{ font-size:1.85rem; }
+      .world{
+        height: 420px;
+      }
+      .choice{
+        display:none;
+      }
+      .mobile-options{
+        display:grid;
+      }
+      .ground-path{
+        width: 220px;
+        height: 52%;
+      }
+      .tree-sm.ts1{ left: 34px; bottom: 140px; }
+      .tree-sm.ts2{ right: 34px; bottom: 150px; }
+      .lake{
+        left: 26px;
+        bottom: 38px;
+        width: 100px;
+        height: 44px;
+      }
+      .b1{
+        right: 24px;
+        bottom: 36px;
+      }
+      .b2{
+        left: 150px;
+        bottom: 28px;
+      }
+      .avatar{
+        width: 64px;
+        height: 104px;
+      }
+      .avatar .head{
+        width: 36px;
+        height: 36px;
+      }
+      .avatar .body{
+        width: 50px;
+        height: 52px;
+      }
+      .avatar .legs span{
+        height: 22px;
+      }
+      .result{ padding:18px; }
+    }
+      .choice-a{ left:12px; top:24px; }
+      .choice-b{ top:18px; }
+      .choice-c{ right:12px; top:24px; }
+      .result{ padding:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="screen active" id="introScreen">
+      <div class="intro">
+        <div class="intro-card">
+          <div class="intro-art">
+            <div class="logo-row"><div class="logo-placeholder">Logo ParaTodos</div><div class="logo-placeholder">Fecomércio RS</div><div class="logo-placeholder">Sesc RS</div><div class="logo-placeholder">Senac RS</div></div>
+            <div class="badge">Semana da Diversidade 2026 • Pilar Solidariedade</div>
+            <div class="mini-world">
+              <div class="cloud"></div>
+              <div class="cloud cloud2"></div>
+              <div class="cloud cloud3"></div>
+              <div class="tree t1"></div>
+              <div class="tree t2"></div>
+              <div class="path"></div>
+              <div class="intro-avatar">
+                <div class="ava-head"></div>
+                <div class="ava-body"></div>
+                <div class="ava-legs"><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="intro-text">
+            <h1>Diversidade e Solidariedade andam juntas</h1>
+            <p>Neste jogo, você guia um avatar por um cenário colorido até a atitude que considera mais adequada diante de situações do cotidiano.</p>
+            <p>A proposta é refletir sobre diversidade, respeito, empatia e solidariedade no ambiente de trabalho.</p>
+            <div class="quote">“Toda escolha abre um caminho. Neste jogo, a reflexão acontece passo a passo.”</div>
+            <button class="btn btn-primary" id="startBtn">Começar jogo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="gameScreen">
+      <section class="hero">
+        <div class="logo-row"><div class="logo-placeholder">Logo ParaTodos</div></div>
+        <h1>Diversidade e Solidariedade andam juntas</h1>
+        <p>Leia a situação, observe as pessoas envolvidas e direcione o avatar até a alternativa que você quer escolher.</p>
+      </section>
+
+      <section class="game-grid" id="gameArea">
+        <aside class="panel">
+          <div class="section-title">Seu percurso</div>
+          <div class="score-circle" id="scoreCircle" style="--scoreDeg: 0deg;">
+            <div class="inside">
+              <strong id="score">0</strong>
+              <span>pontos</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span>Situação atual</span>
+            <strong id="currentStep">1 de 7</strong>
+          </div>
+          <div class="info-card">
+            <span>Perfil parcial</span>
+            <strong id="profilePreview">Em andamento</strong>
+          </div>
+          <div class="info-card">
+            <span>Escolhas positivas</span>
+            <strong id="inclusiveCount">0</strong>
+          </div>
+          <div class="info-card">
+            <span>Participantes salvos neste teste</span>
+            <strong id="playerCount">0</strong>
+          </div>
+
+          <div class="actions" style="margin-top:10px;">
+            <button class="btn btn-secondary" id="restartBtn">Reiniciar</button>
+          </div>
+        </aside>
+
+        <main class="stage">
+          <div class="stage-top">
+            <div class="chips">
+              <div class="chip" id="chipStep">Situação 1</div>
+              <div class="chip">Pilar Solidariedade</div>
+            </div>
+          </div>
+
+          <div class="scenario-card">
+            <h2 id="scenarioTitle"></h2>
+            <p id="scenarioText"></p>
+            <div class="characters" id="characters"></div>
+          </div>
+
+          <div class="world" id="world">
+            <div class="cloud"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            <div class="ground-path"></div>
+            <div class="lake"></div>
+            <div class="bush b1"></div>
+            <div class="bush b2"></div>
+            <div class="tree-sm ts1"></div>
+            <div class="tree-sm ts2"></div>
+
+            <div class="choice choice-a" id="choiceA" data-index="0">
+              <div class="bubble">A</div>
+              <strong>Opção A</strong>
+              <p id="choiceAText"></p>
+            </div>
+
+            <div class="choice choice-b" id="choiceB" data-index="1">
+              <div class="bubble">B</div>
+              <strong>Opção B</strong>
+              <p id="choiceBText"></p>
+            </div>
+
+            <div class="choice choice-c" id="choiceC" data-index="2">
+              <div class="bubble">C</div>
+              <strong>Opção C</strong>
+              <p id="choiceCText"></p>
+            </div>
+
+            <div class="avatar" id="avatar">
+              <div class="head"></div>
+              <div class="body"></div>
+              <div class="legs"><span></span><span></span></div>
+            </div>
+          </div>
+
+          <div class="mobile-options" id="mobileOptions">
+            <button class="mobile-choice mobile-a" id="mobileChoiceA" data-index="0">
+              <div class="mobile-bubble">A</div>
+              <div>
+                <strong>Opção A</strong>
+                <p id="mobileChoiceAText"></p>
+              </div>
+            </button>
+
+            <button class="mobile-choice mobile-b" id="mobileChoiceB" data-index="1">
+              <div class="mobile-bubble">B</div>
+              <div>
+                <strong>Opção B</strong>
+                <p id="mobileChoiceBText"></p>
+              </div>
+            </button>
+
+            <button class="mobile-choice mobile-c" id="mobileChoiceC" data-index="2">
+              <div class="mobile-bubble">C</div>
+              <div>
+                <strong>Opção C</strong>
+                <p id="mobileChoiceCText"></p>
+              </div>
+            </button>
+          </div>
+
+          <div class="controls">
+            <div class="hint">
+              <strong>Como jogar:</strong> clique em uma alternativa para o avatar caminhar até ela e fazer sua escolha.
+            </div>
+            </div>
+          </div>
+
+          <div class="feedback" id="feedbackBox">
+            <h3 id="feedbackTitle"></h3>
+            <p id="feedbackText"></p>
+          </div>
+
+          <div class="actions">
+            <div></div>
+            <button class="btn btn-primary" id="nextBtn" style="display:none;">Próxima situação</button>
+          </div>
+        </main>
+      </section>
+
+      <section class="result" id="resultBox">
+        <div class="result-banner">
+          <div class="logo-row"><div class="logo-placeholder">Logo ParaTodos</div><div class="logo-placeholder">Fecomércio RS</div><div class="logo-placeholder">Sesc RS</div><div class="logo-placeholder">Senac RS</div></div>
+          <h2>Resultado final</h2>
+          <p id="finalMessage"></p>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-card">
+            <span>Pontuação final</span>
+            <strong id="finalScore">0 de 140</strong>
+          </div>
+          <div class="result-card">
+            <span>Perfil</span>
+            <strong id="finalProfile">—</strong>
+          </div>
+          <div class="result-card">
+            <span>Escolhas positivas</span>
+            <strong id="finalInclusive">0 de 7</strong>
+          </div>
+        </div>
+
+        <div class="submit-box">
+          <h3>Entrar no ranking de teste</h3>
+          <p>Digite seu nome ou apelido para salvar o resultado. Nesta versão, o ranking fica salvo no navegador. Depois podemos conectar ao Google Sheets.</p>
+          <div class="form-row">
+            <input id="playerName" type="text" maxlength="40" placeholder="Seu nome ou apelido" />
+            <button class="btn btn-primary" id="saveResultBtn">Salvar resultado</button>
+          </div>
+          <div class="save-status" id="saveStatus"></div>
+        </div>
+
+        <div class="ranking-box">
+          <h3>Ranking local de teste</h3>
+          <div class="ranking-list" id="rankingList"></div>
+        </div>
+
+        <div class="review" id="reviewList"></div>
+
+        <div class="actions" style="margin-top:18px;">
+          <button class="btn btn-secondary" id="homeBtn">Voltar ao início</button>
+          <button class="btn btn-primary" id="playAgainBtn">Jogar novamente</button>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        title: "Piada em reunião",
+        text: "Durante uma reunião, uma pessoa faz uma piada com sotaque de uma colega. Algumas pessoas riem, e a colega fica visivelmente desconfortável.",
+        characters: [
+          { emoji: "👩", name: "Marina", role: "colega que ficou desconfortável", avatar: "av2" },
+          { emoji: "🧑", name: "Rafael", role: "colega que fez o comentário", avatar: "av1" },
+          { emoji: "👥", name: "Equipe", role: "pessoas presentes na reunião", avatar: "av4" }
+        ],
+        options: [
+          {
+            text: "Ignorar a situação para não criar um clima ruim.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Ignorar esse tipo de comentário pode reforçar a ideia de que esse comportamento é aceitável. O desconforto da colega importa e merece atenção."
+          },
+          {
+            text: "Rir junto para não parecer sério demais.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Entrar na brincadeira pode parecer leve no momento, mas contribui para a naturalização do desrespeito."
+          },
+          {
+            text: "Sinalizar com respeito que esse tipo de piada não é adequada e retomar a reunião com cuidado.",
+            score: 20,
+            type: "good",
+            title: "Parabéns pela escolha",
+            feedback: "Essa atitude ajuda a interromper o desrespeito sem humilhar ninguém, mostrando que o ambiente de trabalho deve ser seguro e respeitoso."
+          }
+        ]
+      },
+      {
+        title: "Uso do nome social",
+        text: "Uma pessoa da equipe pede para ser chamada pelo nome social, mas alguns colegas continuam usando o nome antigo por hábito.",
+        characters: [
+          { emoji: "🧑‍🎤", name: "Alex", role: "pessoa que pediu respeito ao nome social", avatar: "av3" },
+          { emoji: "👥", name: "Equipe", role: "colegas em adaptação", avatar: "av4" }
+        ],
+        options: [
+          {
+            text: "Dizer que com o tempo todo mundo se acostuma e deixar acontecer naturalmente.",
+            score: 8,
+            type: "medium",
+            title: "Boa reflexão, mas pode melhorar",
+            feedback: "Entender que mudança leva tempo é válido, mas apenas esperar pode prolongar o desconforto e a falta de respeito."
+          },
+          {
+            text: "Reforçar de forma respeitosa o uso correto do nome e incentivar a equipe a ajustar essa prática no dia a dia.",
+            score: 20,
+            type: "good",
+            title: "Parabéns pela escolha",
+            feedback: "Usar o nome social corretamente é uma forma concreta de respeito e ajuda a construir pertencimento."
+          },
+          {
+            text: "Evitar tocar no assunto, pois pode gerar polêmica.",
+            score: 0,
+            type: "bad",
+            title: "Evitar o tema não resolve",
+            feedback: "Quando o respeito básico vira silêncio, quem sofre com isso continua desprotegido."
+          }
+        ]
+      },
+      {
+        title: "Acessibilidade no treinamento",
+        text: "A empresa vai realizar um treinamento importante, mas o material não está acessível para uma colaboradora com deficiência visual.",
+        characters: [
+          { emoji: "👩‍💻", name: "Bianca", role: "colaboradora que precisa de acessibilidade", avatar: "av2" },
+          { emoji: "📚", name: "Treinamento", role: "evento importante da equipe", avatar: "av5" }
+        ],
+        options: [
+          {
+            text: "Seguir como planejado e depois alguém explica o conteúdo para ela.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Adaptar só depois exclui a pessoa do processo principal. A acessibilidade precisa estar presente desde o planejamento."
+          },
+          {
+            text: "Pedir a adaptação do material antes do treinamento e revisar se o formato atende à necessidade dela.",
+            score: 20,
+            type: "good",
+            title: "Parabéns pela escolha",
+            feedback: "Essa atitude garante participação real e demonstra que acessibilidade não é favor, e sim condição para equidade."
+          },
+          {
+            text: "Cancelar a participação dela nessa etapa para evitar dificuldades.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Retirar a pessoa da atividade por falta de adaptação transfere o problema para quem já está sendo prejudicada."
+          }
+        ]
+      },
+      {
+        title: "Conflito entre gerações",
+        text: "Em um projeto, um colaborador mais jovem diz que um colega mais velho não acompanha o ritmo. O colega mais velho se sente desvalorizado.",
+        characters: [
+          { emoji: "🧑‍💼", name: "Lucas", role: "colaborador mais jovem", avatar: "av1" },
+          { emoji: "👨", name: "Sérgio", role: "colega mais experiente", avatar: "av5" }
+        ],
+        options: [
+          {
+            text: "Promover diálogo e valorizar as contribuições de ambos, buscando complementaridade entre experiência e inovação.",
+            score: 20,
+            type: "good",
+            title: "Parabéns pela escolha",
+            feedback: "Essa atitude transforma conflito em colaboração. Diversidade geracional funciona melhor quando as diferenças são vistas como potência."
+          },
+          {
+            text: "Concordar em silêncio, porque às vezes pessoas mais velhas realmente têm mais dificuldade.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Estereótipos sobre idade reduzem pessoas a rótulos e enfraquecem a cooperação entre equipes."
+          },
+          {
+            text: "Separar os dois para evitar atrito, sem conversar sobre o ocorrido.",
+            score: 8,
+            type: "medium",
+            title: "Boa reflexão, mas pode melhorar",
+            feedback: "Separar pode reduzir a tensão imediata, mas não enfrenta a raiz do problema: o preconceito e a falta de diálogo."
+          }
+        ]
+      },
+      {
+        title: "Comentário sobre maternidade",
+        text: "Durante uma conversa informal, alguém comenta que mulheres com filhos não conseguem se dedicar tanto quanto os outros.",
+        characters: [
+          { emoji: "👩‍👧", name: "Carla", role: "mulher e mãe da equipe", avatar: "av2" },
+          { emoji: "🗣️", name: "Colega", role: "pessoa que fez o comentário", avatar: "av1" }
+        ],
+        options: [
+          {
+            text: "Perguntar por que essa ideia faz sentido para a pessoa e problematizar o comentário com respeito.",
+            score: 20,
+            type: "good",
+            title: "Parabéns pela escolha",
+            feedback: "Questionar com respeito ajuda a desconstruir uma fala discriminatória e abre espaço para reflexão."
+          },
+          {
+            text: "Mudar de assunto para não gerar constrangimento.",
+            score: 8,
+            type: "medium",
+            title: "Boa reflexão, mas pode melhorar",
+            feedback: "Mudar de assunto pode parecer mais fácil, mas a ideia preconceituosa continua circulando sem ser desafiada."
+          },
+          {
+            text: "Concordar, porque cada fase da vida tem suas limitações.",
+            score: 0,
+            type: "bad",
+            title: "Siga aprendendo",
+            feedback: "Esse tipo de generalização reforça desigualdades e pode sustentar decisões injustas no ambiente de trabalho."
+          }
+        ]
+      }
+      ,
+      {
+        title: "Troca de conhecimento entre colegas",
+        text: "Um colega solicita a sua ajuda pois está com dificuldade em uma planilha em Excel e você domina mais a ferramenta.",
+        characters: [
+          { emoji: "🧑‍💻", name: "Colega", role: "pessoa com dificuldade na planilha", avatar: "av1" },
+          { emoji: "📊", name: "Planilha", role: "atividade da equipe", avatar: "av5" }
+        ],
+        options: [
+          { text: "Você nega ajuda, pois pensa que ele deve aprender sozinho, já que é uma tarefa de sua responsabilidade.", score: 0, type: "bad", title: "Siga aprendendo", feedback: "Autonomia é importante, mas solidariedade também faz parte do trabalho em equipe. Compartilhar conhecimento fortalece todos." },
+          { text: "Você oferece ajuda e compartilha com ele seus conhecimentos, já que em outros aspectos ele também lhe apoia.", score: 20, type: "good", title: "Parabéns pela escolha", feedback: "A troca de conhecimento é uma prática solidária e colaborativa. Quando a equipe aprende junto, todos crescem." },
+          { text: "Você fala para a liderança que seu colega não está apto para a atividade.", score: 0, type: "bad", title: "Siga aprendendo", feedback: "Antes de expor uma dificuldade, é importante avaliar formas de apoio e desenvolvimento. Solidariedade também é ajudar a construir confiança." }
+        ]
+      },
+      {
+        title: "Empatia entre colegas",
+        text: "Uma colega relata que sofreu impacto em sua residência com o excesso de chuvas, não tendo condições de arcar com todas as despesas.",
+        characters: [
+          { emoji: "👩", name: "Colega", role: "pessoa afetada pelas chuvas", avatar: "av2" },
+          { emoji: "🤝", name: "Equipe", role: "rede de apoio possível", avatar: "av3" }
+        ],
+        options: [
+          { text: "Você diz que sente muito, mas que não tem como se envolver nessa questão pessoal.", score: 0, type: "bad", title: "Siga aprendendo", feedback: "Nem sempre conseguimos resolver o problema, mas escuta, acolhimento e orientação também são formas importantes de apoio." },
+          { text: "Você diz que compreende, mas que não tem como apoiar financeiramente e que ela deve se mudar para que não aconteça novamente.", score: 8, type: "medium", title: "Boa reflexão, mas pode melhorar", feedback: "Reconhecer a situação é um começo, mas a orientação pode soar pouco acolhedora. Empatia exige cuidado com o modo como falamos." },
+          { text: "Você oferece apoio e escuta, mesmo não tendo condições financeiras, mas sugere que ela converse com a liderança, para que os colegas possam ser mobilizados de alguma forma.", score: 20, type: "good", title: "Parabéns pela escolha", feedback: "A solidariedade também aparece na escuta, no acolhimento e na busca de caminhos coletivos de apoio." }
+        ]
+      }
+
+    ];
+    const introScreen = document.getElementById('introScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const gameArea = document.getElementById('gameArea');
+    const resultBox = document.getElementById('resultBox');
+
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+    const saveResultBtn = document.getElementById('saveResultBtn');
+
+    const scoreEl = document.getElementById('score');
+    const currentStepEl = document.getElementById('currentStep');
+    const profilePreviewEl = document.getElementById('profilePreview');
+    const inclusiveCountEl = document.getElementById('inclusiveCount');
+    const scoreCircle = document.getElementById('scoreCircle');
+    const playerCountEl = document.getElementById('playerCount');
+
+    const chipStep = document.getElementById('chipStep');
+    const scenarioTitle = document.getElementById('scenarioTitle');
+    const scenarioText = document.getElementById('scenarioText');
+    const charactersEl = document.getElementById('characters');
+
+    const choiceAText = document.getElementById('choiceAText');
+    const choiceBText = document.getElementById('choiceBText');
+    const choiceCText = document.getElementById('choiceCText');
+    const mobileChoiceAText = document.getElementById('mobileChoiceAText');
+    const mobileChoiceBText = document.getElementById('mobileChoiceBText');
+    const mobileChoiceCText = document.getElementById('mobileChoiceCText');
+    const choiceA = document.getElementById('choiceA');
+    const choiceB = document.getElementById('choiceB');
+    const choiceC = document.getElementById('choiceC');
+    const mobileChoiceA = document.getElementById('mobileChoiceA');
+    const mobileChoiceB = document.getElementById('mobileChoiceB');
+    const mobileChoiceC = document.getElementById('mobileChoiceC');
+    const choices = [choiceA, choiceB, choiceC];
+    const mobileChoices = [mobileChoiceA, mobileChoiceB, mobileChoiceC];
+
+    const world = document.getElementById('world');
+    const avatar = document.getElementById('avatar');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackText = document.getElementById('feedbackText');
+
+    
+    
+    
+    
+
+    const finalMessage = document.getElementById('finalMessage');
+    const finalScore = document.getElementById('finalScore');
+    const finalProfile = document.getElementById('finalProfile');
+    const finalInclusive = document.getElementById('finalInclusive');
+    const reviewList = document.getElementById('reviewList');
+    const rankingList = document.getElementById('rankingList');
+    const playerName = document.getElementById('playerName');
+    const saveStatus = document.getElementById('saveStatus');
+
+    let current = 0;
+    let score = 0;
+    let inclusive = 0;
+    let history = [];
+    let selected = false;
+
+    let avatarX = 50; // percent
+    let avatarY = 86; // percent from top
+    let manualMode = true;
+
+    function showScreen(screen){
+      introScreen.classList.remove('active');
+      gameScreen.classList.remove('active');
+      screen.classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function getProfile(value){
+      const pct = value / (scenarios.length * 20);
+      if (pct >= .86) return 'Agente da Solidariedade e Inclusão';
+      if (pct >= .55) return 'Olhar em Construção';
+      return 'Primeiros Passos';
+    }
+
+    function loadRanking(){
+      return JSON.parse(localStorage.getItem('rankingDiversidadeSolidariedade') || '[]');
+    }
+
+    function saveRanking(data){
+      const ranking = loadRanking();
+      ranking.push(data);
+      ranking.sort((a,b) => b.score - a.score);
+      localStorage.setItem('rankingDiversidadeSolidariedade', JSON.stringify(ranking.slice(0, 50)));
+      renderRanking();
+      updateSide();
+    }
+
+    function renderRanking(){
+      const ranking = loadRanking();
+      if(playerCountEl) playerCountEl.textContent = ranking.length;
+      if(!rankingList) return;
+      if(!ranking.length){
+        rankingList.innerHTML = '<div class=\'rank-item\'>Nenhum resultado salvo ainda neste navegador.</div>';
+        return;
+      }
+      rankingList.innerHTML = ranking.slice(0, 10).map((item, index) => `
+        <div class="rank-item"><strong>${index + 1}º • ${item.name}</strong><br>${item.score} pontos • ${item.profile}</div>
+      `).join('');
+    }
+
+    function updateSide(){
+      scoreEl.textContent = score;
+      currentStepEl.textContent = `${Math.min(current + 1, scenarios.length)} de ${scenarios.length}`;
+      profilePreviewEl.textContent = getProfile(score);
+      inclusiveCountEl.textContent = inclusive;
+      scoreCircle.style.setProperty('--scoreDeg', `${Math.min((score/(scenarios.length*20))*360, 360)}deg`);
+      playerCountEl.textContent = loadRanking().length;
+    }
+
+    function setAvatarPosition(){
+      avatar.style.left = `${avatarX}%`;
+      avatar.style.top = `${avatarY}%`;
+      avatar.style.bottom = 'auto';
+      avatar.style.transform = 'translate(-50%, -50%)';
+    }
+
+    function resetAvatar(){
+      avatarX = 50;
+      avatarY = window.innerWidth <= 720 ? 90 : 86;
+      setAvatarPosition();
+      avatar.classList.remove('walking');
+    }
+
+    function renderCharacters(chars){
+      charactersEl.innerHTML = '';
+      chars.forEach(char => {
+        const div = document.createElement('div');
+        div.className = 'character';
+        div.innerHTML = `
+          <div class="icon ${char.avatar}">${char.emoji}</div>
+          <div>
+            <strong>${char.name}</strong><br>
+            <span>${char.role}</span>
+          </div>
+        `;
+        charactersEl.appendChild(div);
+      });
+    }
+
+    function clearChoiceState(){
+      choices.forEach(c => c.classList.remove('selected'));
+      mobileChoices.forEach(c => c.classList.remove('selected'));
+    }
+
+    function renderScenario(){
+      selected = false;
+      nextBtn.style.display = 'none';
+      nextBtn.textContent = current === scenarios.length - 1 ? 'Ver resultado' : 'Próxima situação';
+      feedbackBox.className = 'feedback';
+      feedbackBox.classList.remove('show');
+      clearChoiceState();
+      resetAvatar();
+
+      const sc = scenarios[current];
+      chipStep.textContent = `Situação ${current + 1}`;
+      scenarioTitle.textContent = sc.title;
+      scenarioText.textContent = sc.text;
+      renderCharacters(sc.characters);
+
+      choiceAText.textContent = sc.options[0].text;
+      choiceBText.textContent = sc.options[1].text;
+      choiceCText.textContent = sc.options[2].text;
+      mobileChoiceAText.textContent = sc.options[0].text;
+      mobileChoiceBText.textContent = sc.options[1].text;
+      mobileChoiceCText.textContent = sc.options[2].text;
+
+      updateSide();
+    }
+
+    function getTargets(){
+      if (window.innerWidth <= 720){
+        return [
+          { x: 24, y: 24 },
+          { x: 50, y: 22 },
+          { x: 76, y: 24 }
+        ];
+      }
+      return [
+        { x: 18, y: 33 },
+        { x: 50, y: 27 },
+        { x: 82, y: 33 }
+      ];
+    }
+
+    function moveAvatarToChoice(index){
+      if (selected) return;
+      const targets = getTargets();
+      const target = targets[index];
+      avatar.classList.add('walking');
+      avatarX = target.x;
+      avatarY = target.y;
+      setAvatarPosition();
+      clearChoiceState();
+      choices[index].classList.add('selected');
+      mobileChoices[index].classList.add('selected');
+
+      setTimeout(() => {
+        avatar.classList.remove('walking');
+        chooseOption(index);
+      }, 950);
+    }
+
+    function chooseOption(index){
+      if (selected) return;
+      selected = true;
+
+      const opt = scenarios[current].options[index];
+      score += opt.score;
+      if (opt.score === 20) inclusive += 1;
+
+      history.push({
+        title: scenarios[current].title,
+        choice: `Opção ${String.fromCharCode(65 + index)}`,
+        text: opt.text,
+        feedback: opt.feedback
+      });
+
+      feedbackBox.className = `feedback show ${opt.type}`;
+      feedbackTitle.textContent = opt.title;
+      feedbackText.textContent = opt.feedback;
+      nextBtn.textContent = current === scenarios.length - 1 ? 'Ver resultado' : 'Próxima situação';
+      nextBtn.style.display = 'inline-block';
+      updateSide();
+    }
+
+    function moveManual(dx, dy){
+      if (selected) return;
+      avatarX = Math.max(8, Math.min(92, avatarX + dx));
+      avatarY = Math.max(18, Math.min(90, avatarY + dy));
+      setAvatarPosition();
+      checkCollision();
+    }
+
+    function getRectPercent(el){
+      const worldRect = world.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
+      return {
+        left: ((rect.left - worldRect.left) / worldRect.width) * 100,
+        right: ((rect.right - worldRect.left) / worldRect.width) * 100,
+        top: ((rect.top - worldRect.top) / worldRect.height) * 100,
+        bottom: ((rect.bottom - worldRect.top) / worldRect.height) * 100
+      };
+    }
+
+    function checkCollision(){
+      const avatarBox = {
+        left: avatarX - 5,
+        right: avatarX + 5,
+        top: avatarY - 8,
+        bottom: avatarY + 8
+      };
+
+      choices.forEach((choice, index) => {
+        const box = getRectPercent(choice);
+        const overlap =
+          avatarBox.right > box.left &&
+          avatarBox.left < box.right &&
+          avatarBox.bottom > box.top &&
+          avatarBox.top < box.bottom;
+
+        if (overlap) {
+          clearChoiceState();
+          choice.classList.add('selected');
+          chooseOption(index);
+        }
+      });
+    }
+
+    function showResult(){
+      gameArea.style.display = 'none';
+      resultBox.style.display = 'block';
+      resultBox.classList.add('show');
+
+      const profile = getProfile(score);
+      let message = '';
+      if (score / (scenarios.length * 20) >= .86) {
+        message = 'Você demonstrou um olhar atento, empático e consistente diante de situações delicadas. Suas escolhas mostram iniciativa para construir um ambiente mais seguro e inclusivo.';
+      } else if (score / (scenarios.length * 20) >= .55) {
+        message = 'Você já apresenta boas percepções sobre diversidade e respeito, mas ainda há oportunidades de aprofundar esse olhar em algumas situações do cotidiano.';
+      } else {
+        message = 'Seu resultado mostra que este tema merece mais reflexão — e isso faz parte do processo. O mais importante é estar aberto a aprender e rever atitudes.';
+      }
+
+      finalMessage.textContent = message;
+      finalScore.textContent = `${score} de ${scenarios.length * 20}`;
+      finalProfile.textContent = profile;
+      finalInclusive.textContent = `${inclusive} de ${scenarios.length}`;
+
+      reviewList.innerHTML = '';
+      history.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <strong>${i + 1}. ${item.title}</strong><br><br>
+          <em>${item.choice}</em>: ${item.text}<br><br>
+          ${item.feedback}
+        `;
+        reviewList.appendChild(div);
+      });
+
+      renderRanking();
+
+      setTimeout(() => {
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+
+    async function saveResult(){
+      const name = (playerName.value || '').trim() || 'Participante';
+      const data = {
+        name,
+        score,
+        profile: getProfile(score),
+        positiveChoices: inclusive,
+        totalSituations: scenarios.length,
+        date: new Date().toLocaleString('pt-BR')
+      };
+
+      saveStatus.textContent = 'Enviando resultado para a planilha...';
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbz0FTSJ8TSFt-N1qxt2hGS47xVORhVRWwYogHipuImnert6l1rXekCmzGXZ7jPpuZC9rw/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        saveRanking(data);
+        saveStatus.textContent = 'Resultado enviado para a planilha e salvo no ranking local de teste.';
+      } catch (error) {
+        saveRanking(data);
+        saveStatus.textContent = 'Não foi possível enviar para a planilha, mas o resultado foi salvo no ranking local deste navegador.';
+      }
+    }
+
+    function restartGame(){
+      current = 0;
+      score = 0;
+      inclusive = 0;
+      history = [];
+      gameArea.style.display = 'grid';
+      resultBox.classList.remove('show');
+      resultBox.style.display = 'none';
+      if(playerName) playerName.value = '';
+      if(saveStatus) saveStatus.textContent = '';
+      renderScenario();
+      renderRanking();
+    }
+
+    choiceA.addEventListener('click', () => moveAvatarToChoice(0));
+    choiceB.addEventListener('click', () => moveAvatarToChoice(1));
+    choiceC.addEventListener('click', () => moveAvatarToChoice(2));
+    mobileChoiceA.addEventListener('click', () => moveAvatarToChoice(0));
+    mobileChoiceB.addEventListener('click', () => moveAvatarToChoice(1));
+    mobileChoiceC.addEventListener('click', () => moveAvatarToChoice(2));
+
+                
+    
+
+    nextBtn.addEventListener('click', () => {
+      if (current < scenarios.length - 1) {
+        current++;
+        renderScenario();
+      } else {
+        showResult();
+      }
+    });
+
+    startBtn.addEventListener('click', () => {
+      restartGame();
+      showScreen(gameScreen);
+    });
+
+    restartBtn.addEventListener('click', restartGame);
+    playAgainBtn.addEventListener('click', restartGame);
+    saveResultBtn.addEventListener('click', saveResult);
+    homeBtn.addEventListener('click', () => {
+      restartGame();
+      showScreen(introScreen);
+    });
+
+    renderScenario();
+    renderRanking();
+  </script>
+</body>
+</html>

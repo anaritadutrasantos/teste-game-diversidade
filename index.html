@@ -932,7 +932,7 @@
         options:[
           {text:"Dizer que sente muito, mas que não tem como se envolver nessa questão pessoal.", score:0, type:"bad", title:"Siga aprendendo", feedback:"Nem sempre conseguimos resolver o problema, mas escuta, acolhimento e orientação também são formas importantes de apoio."},
           {text:"Dizer que compreende, mas que não tem como apoiar financeiramente e que ela deve se mudar para que não aconteça novamente.", score:8, type:"mid", title:"Boa reflexão, mas pode melhorar", feedback:"Reconhecer a situação é um começo, mas a maneira como nos posicionamos ou emitimos nossas opiniões, muitas vezes pode soar de forma indiferente ou pouco acolhedora. Empatia exige cuidado com a forma como nos expressamos."},
-          {text:"Oferecer apoio e escuta, sugerindo que ela converse com a liderança para mobilizar a equipe de alguma forma.", score:20, type:"good", title:"Parabéns pela escolha", feedback:"Essa atitude demonstra empatia e solidariedade, respeitando seus limites e buscando apoio coletivo para o bem-estar da equipe."}
+          {text:"Oferecer apoio e escuta, sugerindo que ela converse com a liderança para mobilizar a equipe de alguma forma.", score:20, type:"good", title:"Parabéns pela escolha", feedback:"Você concluiu o percurso com escolhas consistentes e alinhadas à construção de ambientes mais respeitosos, acolhedores e inclusivos."}
         ]
       }
     ];
@@ -1129,9 +1129,26 @@
         return "Reconhecer a situação é um começo, mas a maneira como nos posicionamos ou emitimos nossas opiniões, muitas vezes pode soar de forma indiferente ou pouco acolhedora. Empatia exige cuidado com a forma como nos expressamos.";
       }
       if(profile === "Olhar em Construção"){
-        return "Você já reconhece boas atitudes e demonstra abertura para refletir. O próximo passo é fortalecer a ação em situações delicadas do cotidiano.";
+        return "Nem sempre conseguimos resolver o problema, mas escuta, acolhimento e orientação também são formas importantes de apoio.";
+      }
+      if(profile === "Agente da Inclusão"){
+        return "Essa atitude demonstra empatia e solidariedade, respeitando seus limites e buscando apoio coletivo para o bem-estar da equipe.";
       }
       return "Você demonstra uma postura ativa diante de situações que pedem respeito, escuta e solidariedade. Seu resultado indica prontidão para contribuir com ambientes mais inclusivos.";
+    }
+
+    
+    function getResultIntroMessage(profile){
+      if(profile === "Agente da Inclusão"){
+        return "Essa atitude demonstra empatia e solidariedade, respeitando seus limites e buscando apoio coletivo para o bem-estar da equipe.";
+      }
+      if(profile === "Olhar em Construção"){
+        return "Nem sempre conseguimos resolver o problema, mas escuta, acolhimento e orientação também são formas importantes de apoio.";
+      }
+      if(profile === "Primeiros Passos"){
+        return "Reconhecer a situação é um começo, mas a maneira como nos posicionamos ou emitimos nossas opiniões, muitas vezes pode soar de forma indiferente ou pouco acolhedora. Empatia exige cuidado com a forma como nos expressamos.";
+      }
+      return "Este resultado é um convite para seguir refletindo e fortalecer atitudes de respeito, escuta e solidariedade.";
     }
 
     function recommendations(points){
